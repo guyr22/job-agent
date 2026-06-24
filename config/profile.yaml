@@ -1,0 +1,51 @@
+# Your job-search profile. Drives every search and the LLM ranking.
+
+# Job titles / roles to search for.
+titles:
+  - "Backend Engineer"
+  - "Python Developer"
+  - "Software Engineer"
+
+# Free-text keywords added to searches.
+keywords:
+  - "python"
+
+# Hard requirements / preferences used by both the pre-filter and the ranker.
+must_have: []          # e.g. ["python"] — postings missing all of these are dropped
+nice_to_have:
+  - "fastapi"
+  - "aws"
+exclude:               # postings containing any of these (title/description) are dropped
+  - "senior staff"
+  - "clearance required"
+
+# Location / remote.
+locations:
+  - "Remote"
+  - "Tel Aviv"
+remote: "remote"       # remote | hybrid | onsite | any
+relocation: false
+
+# Comp / level.
+seniority: "mid"       # junior | mid | senior | any
+min_salary: 0          # 0 = no minimum; in `currency` units / year
+currency: "USD"
+country: "us"          # Adzuna country code: us, gb, de, etc.
+
+# Company ATS pages to poll directly (Greenhouse/Lever/Ashby slugs).
+companies_watchlist:
+  greenhouse: []       # e.g. ["stripe", "airbnb"]
+  lever: []            # e.g. ["netflix"]
+  ashby: []            # e.g. ["openai"]
+
+# A paragraph describing you — fed to the LLM ranker as context.
+resume_summary: >
+  Software engineer with experience in Python backend development, REST APIs,
+  and cloud infrastructure. Looking for mid-level backend or full-stack roles,
+  preferably remote. Comfortable with FastAPI, PostgreSQL, Docker, and AWS.
+
+# Ranking / digest settings.
+ranker_model: "gemini-2.5-flash"   # or gemini-2.5-pro
+min_score_for_digest: 60           # only email jobs scoring >= this (0-100)
+max_jobs_in_digest: 25
+max_jobs_to_rank: 80               # cap LLM calls per run

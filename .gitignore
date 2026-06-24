@@ -20,3 +20,7 @@ Thumbs.db
 
 # Logs
 *.log
+
+# App data
+jobs.db
+*.egg-info/
